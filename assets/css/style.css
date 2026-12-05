@@ -18,11 +18,20 @@ body {
 
 main {
   max-width: 720px;
+  width: 100%;
   min-height: 100vh;
   margin: 0 auto;
   padding: 80px 40px;
   background: rgba(255, 255, 255, 0.88);
   box-shadow: 0 0 40px rgba(0, 0, 0, 0.18);
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+/* MathJax display equations often overflow on phones */
+mjx-container[jax="CHTML"][display="true"] {
+  overflow-x: auto;
+  max-width: 100%;
 }
 
 .back-link {
@@ -86,38 +95,8 @@ main img.figure-sm {
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
 }
 
-.tabs {
-  display: flex;
-  justify-content: center;
-  gap: 45px;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.15);
-  margin-bottom: 45px;
-}
-
-.tab {
-  background: none;
-  border: none;
-  padding: 12px 4px;
-  font-family: inherit;
-  font-size: 19px;
-  cursor: pointer;
-  color: #555;
-  border-bottom: 2px solid transparent;
-  text-decoration: none;
-}
-
-.tab:hover {
-  color: #222;
-}
-
-.tab.active {
-  color: #222;
-  border-bottom: 2px solid #222;
-  cursor: default;
-}
-
 .notes-link {
-  margin: -20px 0 28px;
+  margin: 0 0 28px;
   text-align: center;
   font-size: 16px;
   color: #555;
@@ -179,30 +158,6 @@ main img.figure-sm {
   text-decoration: underline;
 }
 
-.snowboarding-note {
-  margin: 0 0 28px;
-  font-size: 18px;
-  color: #333;
-}
-
-.snowboarding-note > *:first-child {
-  margin-top: 0;
-}
-
-.photo-grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.photo-grid img {
-  display: block;
-  margin: 0;
-  height: 150px;
-  width: auto;
-  border-radius: 4px;
-}
-
 @media (max-width: 650px) {
   body {
     background-attachment: scroll;
@@ -211,7 +166,20 @@ main img.figure-sm {
   main {
     max-width: 100%;
     margin: 0;
-    padding: 45px 20px;
+    padding: 36px 16px;
+  }
+
+  .intro {
+    margin-bottom: 50px;
+  }
+
+  .intro h1 {
+    font-size: 30px;
+  }
+
+  .intro-text {
+    font-size: 17px;
+    margin-bottom: 24px;
   }
 
   .intro-images {
@@ -221,5 +189,14 @@ main img.figure-sm {
 
   .active-section {
     grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .essay-info h2 {
+    font-size: 18px;
+  }
+
+  main img.figure-sm {
+    max-width: 100%;
   }
 }
