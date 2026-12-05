@@ -25,7 +25,7 @@ Here a *good* function $f$ should be considered the one with a high expected ret
 
 ## Simplified Poker Scenarios
 
-The toy examples in this piece will assume river play in a heads up setting, where hero is in position and checked to. Villain's next decision ends the action no matter what in this setting, and thus it is easiest to model. For a multi-street setting, the expected value of a policy at a given decision depends on what they would do in a future position. For example floating the turn may be a good idea in some scenarios, but not if your policy never bluffs rivers. This is obviously much more difficult to model.
+The toy examples in this piece will assume river play in a heads up setting, where hero is in position and checked to, and must go all in or check. Villain's next decision ends the action no matter what in this setting, and thus it is easiest to model. For a multi-street setting, the expected value of a policy at a given decision depends on what they would do in a future position. For example floating the turn may be a good idea in some scenarios, but not if your policy never bluffs rivers. This is obviously much more difficult to model.
 
 I also want to point out that calling $f$ deterministic and stating it's optimal for every single situation does not mean that we will not be *balanced*, a term thrown around a lot in poker. It simply means that $f$ itself encodes the balanced distribution, and that the sampling which is done to actually choose an action is where the balance comes from.
 
@@ -51,7 +51,7 @@ $$
 R_c = (p_b) * (0.5) * 200 - (p_v)(0.5) * 100 + (1 - p_b) * (0.5) * 100
 $$
 
-Where the first term comes from winning the 100 already in the pot plus the additional 100 that we used to bluff and the second term comes from calling their 100 dollar value bet with a losing hand. The last term comes from the scenario where they check with a weak hand and we win the 100 in the pot.
+The first term comes from winning the 100 already in the pot plus the additional 100 that we used to bluff and the second term comes from calling our 100 dollar value bet with a losing hand. The last term comes from the scenario where we check with a weak hand and they win the 100 in the pot.
 
 Since we can assume that this opponent knows $p_v$ and $p_b$, then they will simply choose to always call if $R_c > R_f$ and fold otherwise. So, their expected value would be $max(R_c, R_f)$. Since poker is a zero sum game and thus every dollar that they are expected to lose becomes a dollar we are expected to gain, we want to minimize their expected return. Thus, our optimization problem when choosing $p_b$ and $p_v$ is:
 
@@ -113,9 +113,9 @@ Solution:
 
 <img src="/assets/images/convexity-in-poker/toy-example-1-table.jpg" alt="Solver output table for toy example 1">
 
-This tells us that when you have a weak hand you should bet 50% of the time and when you have a strong hand you should bet 100% of the time. So, in total we will bet $\frac{150}{200} = 75$% of the time. Let's think about how our opponent should react when we bet. If they always call, then $\frac{100}{200} = 50$% of the time they will lose the 100 dollars that they used to make the middle. But $\frac{50}{200} = 25$% of the time they will win the 100 which we bet plus the 100 which was already in the pot. Additionally, when we give up with a bad hand, which happens $\frac{50}{200} = 25$% of the time, they will win the 100 dollars in the pot. So, their expected reward from the calling strategy is 0.25 * 200 - 0.5 * 100 + 0.25 * 100 = 25.
+This tells us that when you have a weak hand you should bet $50\%$ of the time and when you have a strong hand you should bet $100\%$ of the time. So, in total we will bet $\frac{150}{200} = 75\%$ of the time. Let's think about how our opponent should react when we bet. If they always call, then $\frac{100}{200} = 50\%$ of the time they will lose the 100 dollars that they used to make the middle. But $\frac{50}{200} = 25\%$ of the time they will win the 100 which we bet plus the 100 which was already in the pot. Additionally, when we give up with a bad hand, which happens $\frac{50}{200} = 25\%$ of the time, they will win the 100 dollars in the pot. So, their expected reward from the calling strategy is 0.25 * 200 - 0.5 * 100 + 0.25 * 100 = 25.
 
-If they choose to always fold, then their expected payoff comes only from the 1/4 of the time that we choose not to bet. The rest of the time they lose no more money. So, the expected reward is simply 0.25 * 100 = 25.
+If they choose to always fold, then their expected payoff comes only from the $\frac{1}{4}$ of the time that we choose not to bet. The rest of the time they lose no more money. So, the expected reward is simply 0.25 * 100 = 25.
 
 
 This means that their *equity* in the current 100 dollar pot is currently worth 25 dollars. It's also worth noting that by optimizing our betting frequency, we have made them indifferent to calling and folding.
@@ -273,4 +273,4 @@ without assuming anything about the differentiability of $c$. If $c(x)$ is monot
 
 ## Conclusion
 
-There are a lot more interesting results here. This merely scratches the surface. There are interesting relationships between calling frequenceis and the dual variables which the LP solver outputs when solving for optimal betting frequencies, too. The primary result of this pieces was that for a caller with a monotonically increasing calling frequency, the advantage function is always convex. The convexity of the advantage function is what explains polarity in optimal poker play. I hope you enjoy.
+There are a lot more interesting results here. This merely scratches the surface. There are interesting relationships between calling frequenceis and the dual variables which the LP solver outputs when solving for optimal betting frequencies, too. The primary result of this piece was that for a caller with a monotonically increasing calling frequency, the advantage function is always convex. The convexity of the advantage function is what explains polarity in optimal poker play. I hope you enjoyed. Feel free to reach out at healy.ws1@gmail.com if you have any questions or if I made any mistakes.
