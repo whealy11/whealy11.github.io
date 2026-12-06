@@ -43,7 +43,7 @@ $d_v$ can differ from $d$, but many implementations have them equal. We will ass
 
 
 
-The i'th row of Q, K, and V represent the i'th token in the sequence. I will let $x_i$ represent the i'th row of a matrix X and let $X_i$ represen thte i'th column of a matrix X. $q_i$, $k_i$, and $v_i$ are all linear transformations of some common embedding for the token at that index. Usually the common embedding is the sum of a fixed base embedding and a positional embedding. So
+The i'th row of Q, K, and V represent the i'th token in the sequence. I will let $x_i$ represent the i'th row of a matrix X and let $X_i$ represent the i'th column of a matrix X. $q_i$, $k_i$, and $v_i$ are all linear transformations of some common embedding for the token at that index. Usually the common embedding is the sum of a fixed base embedding and a positional embedding. So
 
 $$
 q_i = (b_{token_i} + p_i)^T W_Q
